@@ -20,3 +20,8 @@ When the request was blocked in a simulated offline test, the status changed to 
 
 With JavaScript disabled, visitors can still read the project description, use the main navigation, and follow Back to all projects. The noscript message in ssg-exercise/src/projects/cat-facts.njk explains that the live check requires JavaScript. The Browse the component’s source history on GitHub link is part of the generated HTML, so visitors can still inspect the history directly.
 
+### Q3. Technical Exploration - Option A: Static Rendering
+
+My DineRoute page is generated when Netlify runs npm run build during deployment. Eleventy takes the content from ssg-exercise/src/projects/dineroute.njk, combines it with the shared layouts, and writes the finished HTML to ssg-exercise/_site/professional/project1.html. When a visitor opens the page, their browser receives that HTML directly.
+
+Before JavaScript runs, visitors can read why I built DineRoute, how it helps UCSD students choose meals across seven dining halls, and an example of a high-protein dinner request. They can also follow the Back to all projects link. I verified this by checking the HTML returned by the deployed page. It already contained the Why I Built It heading, the dinner example, and the link back to the project index. 
