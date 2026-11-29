@@ -1,3 +1,4 @@
+![Uploading Screenshot 2026-11-29 at 2.59.59 PM.png…]()
 ## Portfolio Walkthrough
 
 ### Q1. Visior task and design decisions
@@ -35,38 +36,9 @@ I would document the required fields in README.md and add a build check that nam
 ### Q5. Evaluate a Code Review
 
 Excerpt:
- ---
-layout: base.njk
-title: Projects | Sanila Silva
-heading: Projects
-description: Browse Sanila Silva’s software projects and learn how each one works.
-permalink: /professional/projects.html
----
+<img width="1269" height="636" alt="Screenshot 2026-11-29 at 3 00 24 PM" src="https://github.com/user-attachments/assets/c3a17a12-f9f6-48b2-bad5-a835c4e17cfb" />
 
-<section aria-labelledby="project-list-heading">
-    <h2 id="project-list-heading">Explore My Projects</h2>
 
-    <p>
-        Browse the tools I’ve built, see what each one does,
-        and open a project to learn more.
-    </p>
-
-    <ul>
-        {% for project in collections.portfolioProjects | sort(false, false, "data.title") %}
-        <li>
-            <article>
-                <h3>
-                    <a href="{{ project.url | escape }}">
-                        {{ project.data.title | escape }}
-                    </a>
-                </h3>
-                <p>{{ project.data.summary | escape }}</p>
-            </article>
-        </li>
-        {% endfor %}
-    </ul>
-</section>
-
-<img width="842" height="520" alt="Screenshot 2026-11-29 at 2 57 38 PM" src="https://github.com/user-attachments/assets/10a58885-1dab-45c6-9bf3-74af04eed5f5" />
+AI Answer: <img width="842" height="520" alt="Screenshot 2026-11-29 at 2 57 38 PM" src="https://github.com/user-attachments/assets/10a58885-1dab-45c6-9bf3-74af04eed5f5" />
 
 
