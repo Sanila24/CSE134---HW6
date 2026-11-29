@@ -3,6 +3,7 @@ export default function (config) {
         "styles.css",
         "theme.js",
         "project-browser.js",
+        "project-explorer.js",
         "source-update.js",
         "form.js",
         "images",

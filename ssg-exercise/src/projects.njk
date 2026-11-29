@@ -3,6 +3,7 @@ layout: base.njk
 title: Projects | Sanila Silva
 heading: Projects
 description: Browse Sanila Silva’s software projects and learn how each one works.
+pageScript: /project-explorer.js
 permalink: /professional/projects.html
 ---
 
@@ -14,7 +15,21 @@ permalink: /professional/projects.html
         and open a project to learn more.
     </p>
 
-    <ul>
+    <form id="project-search" hidden>
+        <label for="project-keyword">Search project titles and summaries</label>
+        <input id="project-keyword" name="keyword" type="search"
+               placeholder="For example, dining" required maxlength="80">
+        <button type="submit">Find projects</button>
+    </form>
+
+    <p id="search-status" role="status"></p>
+    <div id="search-results-header" hidden>
+        <h3 id="results-heading" tabindex="-1"></h3>
+        <p id="match-count"></p>
+        <button id="edit-search" type="button">Change search</button>
+    </div>
+
+    <ul id="project-entries">
         {% for project in collections.portfolioProjects | sort(false, false, "data.title") %}
         <li>
             <article>

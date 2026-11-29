@@ -1,4 +1,3 @@
-![Uploading Screenshot 2026-11-29 at 2.59.59 PM.png…]()
 ## Portfolio Walkthrough
 
 ### Q1. Visior task and design decisions
@@ -21,28 +20,14 @@ When the request was blocked in a simulated offline test, the status changed to 
 
 With JavaScript disabled, visitors can still read the project description, use the main navigation, and follow Back to all projects. The noscript message in ssg-exercise/src/projects/cat-facts.njk explains that the live check requires JavaScript. The Browse the component’s source history on GitHub link is part of the generated HTML, so visitors can still inspect the history directly.
 
-### Q3. Technical Exploration - Option A: Static Rendering
-
-My DineRoute page is generated when Netlify runs npm run build during deployment. Eleventy takes the content from ssg-exercise/src/projects/dineroute.njk, combines it with the shared layouts, and writes the finished HTML to ssg-exercise/_site/professional/project1.html. When a visitor opens the page, their browser receives that HTML directly.
-
-Before JavaScript runs, visitors can read why I built DineRoute, how it helps UCSD students choose meals across seven dining halls, and an example of a high-protein dinner request. They can also follow the Back to all projects link. I verified this by checking the HTML returned by the deployed page. It already contained the Why I Built It heading, the dinner example, and the link back to the project index. 
-
-### Q4. Respond to Changed Enviornmet - Option B
-
-I would let a teammate add a project by creating one Markdown file in ssg-exercise/src/projects/. They would enter a title, summary, and permalink, then write the project description in Markdown. I would enable Markdown in eleventy.config.js and use projects.json to apply the shared layout and collection tag automatically.
-
-I would document the required fields in README.md and add a build check that names any missing field. The tradeoff is that a missing summary would stop the build, but the error would tell my teammate exactly what to fix. I would test this by adding a Markdown entry, checking its index link and detail page, then removing its summary to confirm the build reports the error.
-
-### Q5. Evaluate a Code Review
-
-Excerpt:
-<img width="1269" height="636" alt="Screenshot 2026-11-29 at 3 00 24 PM" src="https://github.com/user-attachments/assets/c3a17a12-f9f6-48b2-bad5-a835c4e17cfb" />
 
 
-AI Answer: <img width="842" height="520" alt="Screenshot 2026-11-29 at 2 57 38 PM" src="https://github.com/user-attachments/assets/10a58885-1dab-45c6-9bf3-74af04eed5f5" />
+## Extra Credit — Project Explorer
 
-The AI recommended naming the sorted collection projectsByTitle before looping over it. In my template, the loop currently sorts collections.portfolioProjects by data.title and then displays each project’s title, summary, and link. The suggested name would make the alphabetical ordering easier to spot. Projects index template
+Open **Projects** and enter a keyword such as **dining** to find matching project titles and summaries. Submit the form to open the results in the same page. **Change search** restores the keyword. The results URL can be shared or refreshed, and Back and Forward restore the corresponding view. With JavaScript disabled, the project list and ordinary detail links are available.
 
-I would keep the current loop because the sort is short and the list is used only once. Before adopting the change, I would build both versions and compare the generated Projects pages. Both should list Cat Facts Web Component, DineRoute, and SubSight in that order, with the same summaries and working detail links.
+The form and list come from ssg-exercise/src/projects.njk. In ssg-exercise/src/project-explorer.js, the submitSearch handler calls event.preventDefault(), reads the keyword with FormData, and displays a loading message. It sends a POST to https://api.oq-134b.site/validate-inputs using the Content-Type: application/json header and JSON.stringify({ inputs: { keyword } }) as the body. It checks response.ok, parses the JSON, and checks the returned inputs.keyword before putting that returned value in the results URL.
 
+The renderView function reads the keyword from the URL, filters the generated list, and displays a match count or an empty-state message. Only the submit handler sends a POST. Opening a shared link, refreshing, or navigating through history reconstructs the results locally. If validation fails, the visitor can retry with the same input or use the ordinary project links. Without preventDefault(), the browser would perform the form’s default GET navigation and load a new document, interrupting the in-page request and result update.
 
+To check the deployed app, submit **dining**, open the results URL in another tab, refresh, and try Back and Forward. Search for **zzzzzz** to check the empty state. After loading the form, go offline and submit, restore the connection, and choose **Try again**.
