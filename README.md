@@ -12,4 +12,11 @@ The source files are under ssg-exercise/src/. _includes/base.njk defines the sha
 
 At build time, Eleventy combines the project entries and layouts into HTML files in ssg-exercise/_site/ and copies the JavaScript and stylesheet into that output. The project description and navigation are already in the HTML when the browser receives it. When the visitor selects Check latest update, the browser requests the newest commit affecting project-browser.js in Sanila24/CSE-134---HW5. The component checks the HTTP response and required fields, displays the commit title using textContent, and builds the GitHub link from the validated commit ID. This updates the result without reloading the page.
 
-# CSE134---HW6
+### Q2. Testing and Failure Recovery
+
+In my local HW6 build, the Latest source update component appears on /professional/cat-facts.html. Selecting Check latest update shows “Checking the component’s source history…” while the request is pending. During the Part 3 check, GitHub returned the commit HW5 Complete, with the short ID b24cd1e. With that response, the component displayed the commit title, a View this change on GitHub link, and the status “Latest source update loaded.”
+
+When the request was blocked in a simulated offline test, the status changed to “Could not check GitHub. Try again or open the source history below.” The button changed to Try again. When the retry received a successful response, the component displayed the commit and cleared the error without reloading the page. The loadUpdate() method in ssg-exercise/src/source-update.js handles these cases. It checks the HTTP response and commit data, displays the retry message in its catch block, and re-enables the button in its finally block.
+
+With JavaScript disabled, visitors can still read the project description, use the main navigation, and follow Back to all projects. The noscript message in ssg-exercise/src/projects/cat-facts.njk explains that the live check requires JavaScript. The Browse the component’s source history on GitHub link is part of the generated HTML, so visitors can still inspect the history directly.
+
