@@ -1,0 +1,14 @@
+---
+layout: base.njk
+eleventyComputed:
+  heading: "{{ title }}"
+  description: "{{ summary }}"
+---
+
+<p>
+    <a href="/professional/projects.html">Back to all projects</a>
+</p>
+
+<p>{{ summary | escape }}</p>
+
+{{ content | safe }}

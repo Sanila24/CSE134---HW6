@@ -1,0 +1,82 @@
+---
+layout: project-detail.njk
+tags: portfolioProjects
+title: Cat Facts Web Component
+summary: An interactive portfolio widget that fetches a live cat fact and remembers whether the visitor wants to see its character count.
+permalink: /professional/cat-facts.html
+pageScript: /source-update.js
+---
+
+<section>
+    <h2>What the Widget Does</h2>
+    <p>
+        The Cat Facts widget starts with a sample fact on my portfolio
+        homepage. A visitor can request a live fact and see the result
+        without refreshing the page.
+    </p>
+</section>
+
+<section>
+    <h2>How It Works</h2>
+    <p>
+        When the visitor selects “Get a live cat fact,” the component
+        requests data from the Cat Facts API. It displays a loading
+        message, checks the response, and updates the fact and its
+        character count.
+    </p>
+    <p>
+        If the request fails, the current fact stays visible and the
+        visitor can try again. A separate button shows or hides the
+        character count. The component saves that preference so it can
+        restore the visitor’s choice after a reload.
+    </p>
+</section>
+
+<section>
+    <h2>Try the Widget</h2>
+    <p>
+        <a href="/#featured-projects">
+            Try the Cat Facts widget on my homepage
+        </a>
+    </p>
+</section>
+
+<section aria-labelledby="source-heading">
+    <h2 id="source-heading">Latest source update</h2>
+    <p>
+        Reviewing how I built the Cat Facts widget? Check the latest change
+        to its original JavaScript file and open the commit to inspect the code.
+    </p>
+
+    <source-update id="cat-source-update">
+        <button type="button" data-load hidden>Check latest update</button>
+
+        <p data-status role="status"></p>
+
+        <div data-result hidden>
+            <h3 data-title></h3>
+            <p data-details></p>
+            <a data-commit>View this change on GitHub</a>
+        </div>
+    </source-update>
+
+    <button
+        type="button"
+        id="commit-details-toggle"
+        aria-controls="cat-source-update"
+        aria-pressed="false"
+        hidden
+    >
+        Show commit details
+    </button>
+
+    <noscript>
+        <p>Enable JavaScript to check the latest update here, or use the source history below.</p>
+    </noscript>
+
+    <p>
+        <a href="https://github.com/Sanila24/CSE-134---HW5/commits/main/project-browser.js">
+            Browse the component’s source history on GitHub
+        </a>
+    </p>
+</section>

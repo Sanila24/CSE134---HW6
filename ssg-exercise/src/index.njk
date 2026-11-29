@@ -1,103 +1,140 @@
 ---
-permalink: index.html
+layout: base.njk
+title: Sanila Silva | Home
+heading: Sanila Silva
+description: Explore Sanila Silva’s software projects, experience, and interests.
+permalink: /
+pageScript: /project-browser.js
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-        name="description"
-        content="DineRoute helps UCSD students find meals that match their preferences and nutrition goals."
+
+<personal-intro>
+    <picture>
+        <img
+            src="/images/profile.jpeg"
+            alt="Portrait of Sanila Silva"
+            width="250"
+        >
+    </picture>
+
+    <h2>Welcome</h2>
+    <p>
+        I’m Sanila, and this website shares my professional
+        experience, projects, and personal interests outside of coding.
+    </p>
+</personal-intro>
+
+<section>
+    <h2>Featured Projects</h2>
+    <ul>
+        <li>
+            <a href="/professional/project1.html">DineRoute</a>
+            helps UCSD students choose meals based on their preferences.
+        </li>
+        <li>
+            <a href="/professional/project2.html">SubSight</a>
+            helps users track subscriptions and recurring expenses.
+        </li>
+    </ul>
+</section>
+
+<section aria-label="Cat facts">
+    <project-browser id="featured-projects">
+        <noscript>
+            <p>Enable JavaScript to load live cat facts and change the display settings.</p>
+        </noscript>
+        <p>Cats use their whiskers to sense nearby objects.</p>
+    </project-browser>
+
+    <button
+        id="project-details"
+        type="button"
+        aria-controls="featured-projects"
+        hidden
     >
-    <title>DineRoute | Sanila Silva</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./theme.js" defer></script>
-</head>
-<body>
-    <header>
-        <h1>DineRoute</h1>
+        Hide fact details
+    </button>
+</section>
 
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="./index.html" aria-current="page">DineRoute</a></li>
-                <li><a href="./subsight.html">SubSight</a></li>
-            </ul>
-        </nav>
+<section>
+    <h2>A Little About My Interests</h2>
+    <p>
+        Soccer has been a big part of my life, both as
+        a player and a fan.
+    </p>
 
-        <button type="button" class="theme-toggle" id="theme-toggle" hidden>
-            Switch to dark theme
-        </button>
-    </header>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="100"
+        height="100"
+        viewBox="0 0 100 100"
+        role="img"
+        aria-labelledby="soccer-title"
+    >
+        <title id="soccer-title">A simple soccer ball illustration</title>
+        <circle
+            cx="50"
+            cy="50"
+            r="45"
+            fill="white"
+            stroke="black"
+            stroke-width="2"
+        ></circle>
+        <polygon
+            points="50,30 69,44 62,66 38,66 31,44"
+            fill="black"
+        ></polygon>
+        <path
+            d="M50 30 L50 5 M69 44 L93 36
+               M62 66 L77 86 M38 66 L23 86
+               M31 44 L7 36"
+            fill="none"
+            stroke="black"
+            stroke-width="2"
+        ></path>
+    </svg>
 
-    <main>
-        <p><a href="./subsight.html">Explore SubSight</a></p>
+    <p>
+        <a href="/personal/sports.html">
+            Learn more about my interest in sports
+        </a>
+    </p>
+</section>
 
-        <section>
-            <h2>Making Mealtime Easier</h2>
-            <p>
-                DineRoute is an AI dining recommender that helps UCSD
-                students decide where and what to eat. It compares
-                options across seven dining halls based on personal
-                preferences, dietary restrictions, and nutrition goals.
-            </p>
-        </section>
+<section>
+    <h2>Building This Portfolio</h2>
+    <p>
+        This portfolio is being developed in stages.
+        The progress below represents my current stage
+        in this three-step plan.
+    </p>
 
-        <section>
-            <h2>Why I Built It</h2>
-            <p>
-                Choosing a meal can mean checking several menus,
-                especially when you’re looking for something that
-                fits your diet or a specific craving. I built DineRoute
-                to bring those choices together and make that
-                decision easier.
-            </p>
-        </section>
+    <ol>
+        <li>Build the HTML structure and content.</li>
+        <li>Add styling and refine the layout.</li>
+        <li>Add interactive features.</li>
+    </ol>
 
-        <section>
-            <h2>What Can You Do With It?</h2>
-            <ul>
-                <li>Describe what you feel like eating.</li>
-                <li>Include dietary restrictions and nutrition goals.</li>
-                <li>Get a suggested dining hall and meal.</li>
-                <li>Compare alternative dining hall options.</li>
-            </ul>
+    <label for="portfolio-progress">Development progress:</label>
+    <progress id="portfolio-progress" value="2" max="3">
+        2 of 3 stages complete
+    </progress>
+    <p>Stage 2 of 3: Styling and layout.</p>
+</section>
 
-            <h3>An Example</h3>
-            <p>
-                You could ask for a high-protein dinner with around
-                800 calories, no pork, and something spicy.
-                DineRoute uses those preferences to suggest a meal.
-            </p>
-        </section>
+<section>
+    <h2>HTML Experiments</h2>
+    <p>
+        Visit my experiments page to see examples of
+        audio, video, canvas, and template elements.
+    </p>
+    <a href="/experiments.html">Explore my HTML experiments</a>
+</section>
 
-        <section>
-            <h2>Try It Out</h2>
-            <p>
-                The hosted demo uses saved menu data, so its suggestions
-                may not reflect today’s dining hall menus.
-            </p>
-
-            <ul>
-                <li>
-                    <a href="https://dineroute.onrender.com">
-                        Try DineRoute
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/Sanila7/dineroute">
-                        View DineRoute on GitHub
-                    </a>
-                </li>
-            </ul>
-
-            <p>
-                DineRoute is an independent project and is not
-                affiliated with or endorsed by UC San Diego.
-            </p>
-        </section>
-    </main>
-
-    {% include "footer.njk" %}
-</body>
-</html>
+<dialog aria-labelledby="notice-title">
+    <h2 id="notice-title">Portfolio Under Development</h2>
+    <p>
+        This portfolio now includes HTML structure,
+        content, styling, and layout. Additional interactive
+        features are planned for a later stage.
+    </p>
+</dialog>

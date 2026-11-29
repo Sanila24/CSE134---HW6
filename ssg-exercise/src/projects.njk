@@ -1,0 +1,31 @@
+---
+layout: base.njk
+title: Projects | Sanila Silva
+heading: Projects
+description: Browse Sanila Silva’s software projects and learn how each one works.
+permalink: /professional/projects.html
+---
+
+<section aria-labelledby="project-list-heading">
+    <h2 id="project-list-heading">Explore My Projects</h2>
+
+    <p>
+        Browse the tools I’ve built, see what each one does,
+        and open a project to learn more.
+    </p>
+
+    <ul>
+        {% for project in collections.portfolioProjects | sort(false, false, "data.title") %}
+        <li>
+            <article>
+                <h3>
+                    <a href="{{ project.url | escape }}">
+                        {{ project.data.title | escape }}
+                    </a>
+                </h3>
+                <p>{{ project.data.summary | escape }}</p>
+            </article>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
