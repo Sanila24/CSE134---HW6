@@ -41,4 +41,8 @@ Excerpt:
 
 AI Answer: <img width="842" height="520" alt="Screenshot 2026-11-29 at 2 57 38 PM" src="https://github.com/user-attachments/assets/10a58885-1dab-45c6-9bf3-74af04eed5f5" />
 
+The AI recommended naming the sorted collection projectsByTitle before looping over it. In my template, the loop currently sorts collections.portfolioProjects by data.title and then displays each project’s title, summary, and link. The suggested name would make the alphabetical ordering easier to spot. Projects index template
+
+I would keep the current loop because the sort is short and the list is used only once. Before adopting the change, I would build both versions and compare the generated Projects pages. Both should list Cat Facts Web Component, DineRoute, and SubSight in that order, with the same summaries and working detail links.
+
 
