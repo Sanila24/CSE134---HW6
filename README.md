@@ -32,3 +32,41 @@ I would let a teammate add a project by creating one Markdown file in ssg-exerci
 
 I would document the required fields in README.md and add a build check that names any missing field. The tradeoff is that a missing summary would stop the build, but the error would tell my teammate exactly what to fix. I would test this by adding a Markdown entry, checking its index link and detail page, then removing its summary to confirm the build reports the error.
 
+### Q5. Evaluate a Code Review
+
+Excerpt:
+ ---
+layout: base.njk
+title: Projects | Sanila Silva
+heading: Projects
+description: Browse Sanila Silva’s software projects and learn how each one works.
+permalink: /professional/projects.html
+---
+
+<section aria-labelledby="project-list-heading">
+    <h2 id="project-list-heading">Explore My Projects</h2>
+
+    <p>
+        Browse the tools I’ve built, see what each one does,
+        and open a project to learn more.
+    </p>
+
+    <ul>
+        {% for project in collections.portfolioProjects | sort(false, false, "data.title") %}
+        <li>
+            <article>
+                <h3>
+                    <a href="{{ project.url | escape }}">
+                        {{ project.data.title | escape }}
+                    </a>
+                </h3>
+                <p>{{ project.data.summary | escape }}</p>
+            </article>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<img width="842" height="520" alt="Screenshot 2026-11-29 at 2 57 38 PM" src="https://github.com/user-attachments/assets/10a58885-1dab-45c6-9bf3-74af04eed5f5" />
+
+
