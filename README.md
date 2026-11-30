@@ -53,10 +53,10 @@ I would document the required fields in README.md and add a build check that nam
 
 ### Q5. Evaluate a Code Review
 
-Excerpt: <img width="1269" height="636" alt="Screenshot 2026-11-29 at 3 00 24 PM" src="https://github.com/user-attachments/assets/c3a17a12-f9f6-48b2-bad5-a835c4e17cfb" />
+Excerpt: <img width="1269" height="636" alt="Screenshot 2026-11-29 at 3 00 24 PM" src="./projects-template.png" />
 
 
-AI Answer: <img width="1836" height="1064" alt="image" src="https://github.com/user-attachments/assets/52ed6413-7c4a-46ed-bff4-512b5540f39f" />
+AI Answer: <img width="1836" height="1064" alt="image" src="./projects-ai-review.png" />
 
 The AI recommended naming the sorted collection projectsByTitle before looping over it. In my template, the loop currently sorts collections.portfolioProjects by data.title and then displays each project’s title, summary, and link. The suggested name would make the alphabetical ordering easier to spot. Projects index template
 
