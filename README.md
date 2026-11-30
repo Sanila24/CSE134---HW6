@@ -15,7 +15,6 @@ Eleventy writes the generated site to ssg-exercise/_site/. Open the local URL pr
 1. Edit the footer text in ssg-exercise/src/_includes/footer.njk and rebuild. In the local preview, check the paths corresponding to the [homepage](https://sweet-centaur-c544dc.netlify.app/), [DineRoute](https://sweet-centaur-c544dc.netlify.app/professional/project1.html), and [SubSight](https://sweet-centaur-c544dc.netlify.app/professional/project2.html). Each uses the shared footer through base.njk. Restore the footer after testing.
 2. The collection entries are in ssg-exercise/src/projects/. In a temporary copy of the source, set cat-facts.njk aside, build, then return it to that folder and rebuild. Adding that entry restores its title, summary and link on the [project index](https://sweet-centaur-c544dc.netlify.app/professional/projects.html) and generates the [Cat Facts detail page](https://sweet-centaur-c544dc.netlify.app/professional/cat-facts.html). The index and detail links work with JavaScript disabled.
 
-
 ## Portfolio Walkthrough
 
 ### Q1. Visior task and design decisions
@@ -38,11 +37,13 @@ When the request was blocked in a simulated offline test, the status changed to 
 
 With JavaScript disabled, visitors can still read the project description, use the main navigation, and follow Back to all projects. The noscript message in ssg-exercise/src/projects/cat-facts.njk explains that the live check requires JavaScript. The Browse the component’s source history on GitHub link is part of the generated HTML, so visitors can still inspect the history directly.
 
+A browser check on the [deployed Cat Facts page](https://sweet-centaur-c544dc.netlify.app/professional/cat-facts.html) returned “Add HW6 Eleventy portfolio, project collection, and source update component” and displayed “Latest source update loaded.” Blocking the GitHub request displayed “Could not check GitHub. Try again or open the source history below.” After the request was unblocked, Try again loaded the update on the same page. With JavaScript disabled, the project description, Back to all projects link, and source-history fallback were available.
+
 ### Q3. Technical Exploration - Option A: Static Rendering
 
 My DineRoute page is generated when Netlify runs npm run build during deployment. Eleventy takes the content from ssg-exercise/src/projects/dineroute.njk, combines it with the shared layouts, and writes the finished HTML to ssg-exercise/_site/professional/project1.html. When a visitor opens the page, their browser receives that HTML directly.
 
-Before JavaScript runs, visitors can read why I built DineRoute, how it helps UCSD students choose meals across seven dining halls, and an example of a high-protein dinner request. They can also follow the Back to all projects link. I verified this by checking the HTML returned by the deployed page. It already contained the Why I Built It heading, the dinner example, and the link back to the project index. 
+Before JavaScript runs, visitors can read why I built DineRoute, how it helps UCSD students choose meals across seven dining halls, and an example of a high-protein dinner request. They can also follow the Back to all projects link. I verified this by checking the HTML returned by the deployed page. It already contained the Why I Built It heading, the dinner example, and the link back to the project index.
 
 ### Q4. Respond to Changed Enviornmet - Option B
 
@@ -53,9 +54,9 @@ I would document the required fields in README.md and add a build check that nam
 ### Q5. Evaluate a Code Review
 
 Excerpt:
-<img width="1269" height="636" alt="Screenshot 2026-11-29 at 3 00 24 PM" src="https://github.com/user-attachments/assets/c3a17a12-f9f6-48b2-bad5-a835c4e17cfb" />
+<img width="1269" height="636" alt="Screenshot 2026-11-29 at 3 00 24 PM" src="docs/projects-template.png" />
 
-AI Answer: <img width="842" height="520" alt="Screenshot 2026-11-29 at 2 57 38 PM" src="https://github.com/user-attachments/assets/10a58885-1dab-45c6-9bf3-74af04eed5f5" />
+AI Answer: <img width="842" height="520" alt="Screenshot 2026-11-29 at 2 57 38 PM" src="docs/projects-ai-review.png" />
 
 The AI recommended naming the sorted collection projectsByTitle before looping over it. In my template, the loop currently sorts collections.portfolioProjects by data.title and then displays each project’s title, summary, and link. The suggested name would make the alphabetical ordering easier to spot. Projects index template
 
@@ -64,6 +65,8 @@ I would keep the current loop because the sort is short and the list is used onl
 
 
 ## Extra Credit — Project Explorer
+
+[Open the deployed Project Explorer](https://sweet-centaur-c544dc.netlify.app/professional/projects.html)
 
 Open **Projects** and enter a keyword such as **dining** to find matching project titles and summaries. Submit the form to open the results in the same page. **Change search** restores the keyword. The results URL can be shared or refreshed, and Back and Forward restore the corresponding view. With JavaScript disabled, the project list and ordinary detail links are available.
 
