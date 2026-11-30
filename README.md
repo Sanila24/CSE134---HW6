@@ -1,3 +1,21 @@
+## Build and preview
+A clean build was tested with Node.js v24.22.3. From the repository root run:
+
+```sh
+cd ssg-exercise
+npm ci
+npm run build
+npm start
+```
+
+Eleventy writes the generated site to ssg-exercise/_site/. Open the local URL printed by the preview server.
+
+## Reproduce the rebuild checks
+
+1. Edit the footer text in ssg-exercise/src/_includes/footer.njk and rebuild. In the local preview, check the paths corresponding to the [homepage](https://sweet-centaur-c544dc.netlify.app/), [DineRoute](https://sweet-centaur-c544dc.netlify.app/professional/project1.html), and [SubSight](https://sweet-centaur-c544dc.netlify.app/professional/project2.html). Each uses the shared footer through base.njk. Restore the footer after testing.
+2. The collection entries are in ssg-exercise/src/projects/. In a temporary copy of the source, set cat-facts.njk aside, build, then return it to that folder and rebuild. Adding that entry restores its title, summary and link on the [project index](https://sweet-centaur-c544dc.netlify.app/professional/projects.html) and generates the [Cat Facts detail page](https://sweet-centaur-c544dc.netlify.app/professional/cat-facts.html). The index and detail links work with JavaScript disabled.
+
+
 ## Portfolio Walkthrough
 
 ### Q1. Visior task and design decisions
