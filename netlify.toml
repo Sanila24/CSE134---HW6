@@ -1,4 +1,4 @@
 [build]
-  base = "ssg-exercise"
+  base = "."
   command = "npm run build"
   publish = "_site"
